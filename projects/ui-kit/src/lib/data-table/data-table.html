@@ -1,0 +1,106 @@
+<div class="ui-table__scroll" role="region" tabindex="0" [attr.aria-labelledby]="id + '-caption'">
+  <table class="ui-table" [attr.aria-busy]="loading() ? 'true' : null">
+    <caption [id]="id + '-caption'" [class.ui-table__caption--hidden]="hideCaption()">
+      {{
+        caption()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th
+            scope="col"
+            [attr.aria-sort]="ariaSort(column)"
+            [class]="'ui-table__cell--' + (column.align ?? 'start')"
+            [style.width]="column.width ?? null"
+          >
+            @if (column.sortable) {
+              <button type="button" class="ui-table__sort" (click)="toggleSort(column)">
+                {{ column.header }}
+                <span class="ui-table__sort-icon" aria-hidden="true">
+                  @switch (ariaSort(column)) {
+                    @case ('ascending') {
+                      ▲
+                    }
+                    @case ('descending') {
+                      ▼
+                    }
+                    @default {
+                      ↕
+                    }
+                  }
+                </span>
+              </button>
+            } @else {
+              {{ column.header }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        <tr class="ui-table__state">
+          <td [attr.colspan]="columns().length">
+            <span class="ui-table__spinner" aria-hidden="true"></span>
+            {{ loadingText() }}
+          </td>
+        </tr>
+      } @else {
+        @for (row of pageRows(); track trackBy()(row)) {
+          <tr>
+            @for (column of columns(); track column.key) {
+              <td [class]="'ui-table__cell--' + (column.align ?? 'start')">
+                @if (templates().get(column.key); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: row, value: valueOf(row, column.key) }"
+                  />
+                } @else {
+                  {{ display(row, column) }}
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr class="ui-table__state">
+            <td [attr.colspan]="columns().length">{{ emptyText() }}</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="ui-table__pager">
+  <label class="ui-table__page-size">
+    Rows per page
+    <select [disabled]="loading()" (change)="changePageSize($event)">
+      @for (size of sizeOptions(); track size) {
+        <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+      }
+    </select>
+  </label>
+  <span class="ui-table__range" aria-live="polite">{{ rangeText() }}</span>
+  <div class="ui-table__nav">
+    <button
+      type="button"
+      class="ui-table__nav-button"
+      aria-label="Previous page"
+      [disabled]="loading() || currentPage() === 0"
+      (click)="goTo(currentPage() - 1)"
+    >
+      <span aria-hidden="true">‹</span>
+    </button>
+    <span class="ui-table__page">Page {{ currentPage() + 1 }} of {{ pageCount() }}</span>
+    <button
+      type="button"
+      class="ui-table__nav-button"
+      aria-label="Next page"
+      [disabled]="loading() || currentPage() >= pageCount() - 1"
+      (click)="goTo(currentPage() + 1)"
+    >
+      <span aria-hidden="true">›</span>
+    </button>
+  </div>
+</div>
