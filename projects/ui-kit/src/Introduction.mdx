@@ -30,10 +30,17 @@ whole kit can be re-themed from plain CSS:
 ```
 
 The components fall back to the default values when a property is not set. To write all of
-them out in Sass, use the theme file:
+them out, add the theme file to the app's global styles, or use the tokens in Sass:
 
 ```scss
-@use 'ui-kit/styles/theme';
+@use 'pkg:ui-kit/styles/tokens';
+:root {
+  @include tokens.custom-properties(
+    (
+      'color-primary': #0e7c66,
+    )
+  );
+}
 ```
 
 ## Accessibility

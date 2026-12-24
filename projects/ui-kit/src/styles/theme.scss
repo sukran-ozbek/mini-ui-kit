@@ -1,9 +1,8 @@
 // Default theme: writes every ui-kit token as a CSS custom property on :root.
 //
-// Use it as is:
-//   @use 'ui-kit/styles/theme';
-// or change the brand colour (and any other token) at build time:
-//   @use 'ui-kit/styles/tokens';
+// Use it as is: add node_modules/ui-kit/styles/theme.scss to "styles" in angular.json,
+// or `@use 'pkg:ui-kit/styles/theme';`. Change the brand colour (or any token) at build time:
+//   @use 'pkg:ui-kit/styles/tokens';
 //   :root { @include tokens.custom-properties(('color-primary': #0e7c66)); }
 // or at run time, from plain CSS:
 //   :root { --ui-color-primary: #0e7c66; }

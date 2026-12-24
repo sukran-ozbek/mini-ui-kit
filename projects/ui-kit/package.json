@@ -7,6 +7,21 @@
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
-  }
+    ".": "./src/public-api.ts",
+    "./styles/theme": {
+      "sass": "./styles/theme.scss"
+    },
+    "./styles/tokens": {
+      "sass": "./styles/_tokens.scss"
+    }
+  },
+  "description": "Five accessible Angular components: Button, Input, Modal, Toast and Data table.",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "components",
+    "ui-kit",
+    "storybook",
+    "accessibility"
+  ]
 }
