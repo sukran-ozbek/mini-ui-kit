@@ -22,10 +22,12 @@ export interface TableColumn<T> {
   readonly align?: 'start' | 'center' | 'end';
   /** Width as any CSS length, for example `8rem` or `20%`. */
   readonly width?: string;
+  // Method signatures (not arrow properties) keep `TableColumn<Order>` assignable where a
+  // `TableColumn<object>` is expected, for example in Storybook args.
   /** Value used for display and sorting. Defaults to `row[key]`. */
-  readonly value?: (row: T) => unknown;
+  value?(row: T): unknown;
   /** Turns the value into display text, for example to format a date or an amount. */
-  readonly format?: (value: unknown, row: T) => string;
+  format?(value: unknown, row: T): string;
 }
 
 let nextId = 0;
