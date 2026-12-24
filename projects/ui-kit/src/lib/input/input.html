@@ -1,0 +1,26 @@
+<label class="ui-input__label" [for]="inputId()">
+  {{ label() }}
+  @if (isRequired()) {
+    <span class="ui-input__required" aria-hidden="true">*</span>
+  }
+</label>
+<input
+  class="ui-input__field"
+  [id]="inputId()"
+  [type]="type()"
+  [value]="value()"
+  [placeholder]="placeholder()"
+  [disabled]="isDisabled()"
+  [required]="isRequired()"
+  [attr.autocomplete]="autocomplete() ?? null"
+  [attr.aria-invalid]="errorText() ? 'true' : null"
+  [attr.aria-describedby]="describedBy()"
+  (input)="handleInput($event)"
+  (blur)="handleBlur()"
+/>
+@if (hint()) {
+  <p class="ui-input__hint" [id]="hintId()">{{ hint() }}</p>
+}
+@if (errorText(); as message) {
+  <p class="ui-input__error" [id]="errorId()">{{ message }}</p>
+}
