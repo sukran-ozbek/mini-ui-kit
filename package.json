@@ -6,8 +6,11 @@
     "build": "ng build ui-kit",
     "test": "ng test ui-kit",
     "test:ci": "ng test ui-kit --watch=false",
-    "format": "prettier --write \"projects/**/*.{ts,html,scss}\"",
-    "format:check": "prettier --check \"projects/**/*.{ts,html,scss}\""
+    "format": "prettier --write \"projects/**/*.{ts,html,scss,mdx}\"",
+    "format:check": "prettier --check \"projects/**/*.{ts,html,scss,mdx}\"",
+    "storybook": "ng run ui-kit:storybook",
+    "build-storybook": "ng run ui-kit:build-storybook",
+    "typecheck:stories": "tsc -p projects/ui-kit/.storybook/tsconfig.json --noEmit"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -22,12 +25,21 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.7.3",
+    "@angular-devkit/architect": "^0.2203.0",
+    "@angular-devkit/core": "^22.3.0",
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/angular-vite": "^11.1.0",
+    "@types/node": "^22",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
+    "storybook": "^11.1.0",
     "typescript": "~6.0.2",
+    "vite": "^8.4.5",
     "vitest": "^5.0.0"
   }
 }

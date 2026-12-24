@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Mini UI Kit
+
+Five accessible Angular components with a small, typed API, built as an Angular library:
+
+| Component      | What it does                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| **Button**     | `<button uiButton>` with 4 variants, 3 sizes, and a loading state that blocks double submits  |
+| **Input**      | Labelled field for Reactive Forms (`ControlValueAccessor`) with hint and validation messages  |
+| **Modal**      | Dialog with focus trap, Esc and backdrop close, and focus return                              |
+| **Toast**      | `ToastService` + `<ui-toast-container>`, read out by screen readers, pauses on hover or focus |
+| **Data table** | Client-side sorting and pagination, loading and empty states, custom cell templates           |
+
+Every component is standalone, uses signal inputs and `OnPush`, and works without Zone.js.
+
+## Theming
+
+All colours, sizes and radii are design tokens. Each token is a CSS custom property, so the
+whole kit can be re-themed from plain CSS:
+
+```css
+:root {
+  --ui-color-primary: #0e7c66;
+  --ui-color-primary-hover: #0a5e4d;
+  --ui-radius-md: 4px;
+}
+```
+
+The components fall back to the default values when a property is not set. To write all of
+them out in Sass, use the theme file:
+
+```scss
+@use 'ui-kit/styles/theme';
+```
+
+## Accessibility
+
+- Visible focus ring for keyboard users on every interactive element
+- Labels, `aria-describedby`, `aria-invalid`, `aria-sort`, `aria-busy` and live regions
+- Default text colours meet WCAG AA contrast; motion is reduced with `prefers-reduced-motion`
+- Each story is checked with the **Accessibility** panel (axe) at the bottom of the canvas

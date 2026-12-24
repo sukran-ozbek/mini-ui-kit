@@ -39,6 +39,30 @@
           "options": {
             "tsConfig": "projects/ui-kit/tsconfig.spec.json"
           }
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": "projects/ui-kit/.storybook",
+            "browserTarget": "ui-kit:build",
+            "port": 6006,
+            "styles": [
+              "projects/ui-kit/.storybook/storybook.scss"
+            ],
+            "zoneless": true
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": "projects/ui-kit/.storybook",
+            "browserTarget": "ui-kit:build",
+            "outputDir": "storybook-static",
+            "styles": [
+              "projects/ui-kit/.storybook/storybook.scss"
+            ],
+            "zoneless": true
+          }
         }
       },
       "schematics": {
