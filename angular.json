@@ -15,7 +15,15 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/ui-kit/tsconfig.lib.json"
+            "tsConfig": "projects/ui-kit/tsconfig.lib.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*.scss",
+                "input": "projects/ui-kit/src/styles",
+                "output": "styles"
+              }
+            ]
           },
           "configurations": {
             "production": {},
@@ -31,6 +39,12 @@
           "options": {
             "tsConfig": "projects/ui-kit/tsconfig.spec.json"
           }
+        }
+      },
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss",
+          "changeDetection": "OnPush"
         }
       }
     }
