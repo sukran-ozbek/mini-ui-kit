@@ -4,3 +4,5 @@
 export * from './lib/button/button';
 export * from './lib/input/input';
 export * from './lib/modal/modal';
+export * from './lib/toast/toast.service';
+export * from './lib/toast/toast-container';
