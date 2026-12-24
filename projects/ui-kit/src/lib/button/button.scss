@@ -1,0 +1,118 @@
+@use '../../styles/tokens' as t;
+
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.v('space-2');
+  border: 1px solid transparent;
+  border-radius: t.v('radius-md');
+  font-family: t.v('font-family');
+  font-weight: t.v('font-weight-medium');
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color t.v('transition'),
+    border-color t.v('transition'),
+    color t.v('transition');
+
+  @include t.focus-ring;
+}
+
+// Sizes
+:host(.ui-button--sm) {
+  min-height: 2rem;
+  padding: 0 t.v('space-3');
+  font-size: t.v('font-size-sm');
+}
+
+:host(.ui-button--md) {
+  min-height: 2.5rem;
+  padding: 0 t.v('space-4');
+  font-size: t.v('font-size-md');
+}
+
+:host(.ui-button--lg) {
+  min-height: 3rem;
+  padding: 0 t.v('space-6');
+  font-size: t.v('font-size-lg');
+}
+
+:host(.ui-button--full) {
+  display: flex;
+  width: 100%;
+}
+
+// Variants
+:host(.ui-button--primary) {
+  background: t.v('color-primary');
+  color: t.v('color-primary-contrast');
+
+  &:hover:not(:disabled) {
+    background: t.v('color-primary-hover');
+  }
+}
+
+:host(.ui-button--secondary) {
+  background: t.v('color-surface');
+  border-color: t.v('color-border');
+  color: t.v('color-text');
+
+  &:hover:not(:disabled) {
+    background: t.v('color-surface-muted');
+  }
+}
+
+:host(.ui-button--danger) {
+  background: t.v('color-danger');
+  color: t.v('color-primary-contrast');
+
+  &:hover:not(:disabled) {
+    background: t.v('color-danger-hover');
+  }
+}
+
+:host(.ui-button--ghost) {
+  background: transparent;
+  color: t.v('color-primary');
+
+  &:hover:not(:disabled) {
+    background: t.v('color-surface-muted');
+  }
+}
+
+:host(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:host(.ui-button--loading) {
+  cursor: progress;
+
+  .ui-button__label {
+    opacity: 0.7;
+  }
+}
+
+.ui-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.7s linear infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button__spinner {
+    animation-duration: 2s;
+  }
+}

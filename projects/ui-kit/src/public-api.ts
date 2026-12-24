@@ -1,5 +1,4 @@
 /*
- * Public API Surface of ui-kit
+ * Public API surface of ui-kit
  */
-
-export * from './lib/ui-kit';
+export * from './lib/button/button';
