@@ -5,7 +5,7 @@
 ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031)
 ![Storybook 11](https://img.shields.io/badge/Storybook-11-FF4785)
 
-**Live Storybook: https://sukran-ozbek.github.io/mini-ui-kit/**
+**Live Storybook: https://mini-ui-kit.vercel.app** (Vercel) · https://sukran-ozbek.github.io/mini-ui-kit/ (GitHub Pages)
 
 A small Angular component library: five accessible components with a typed, consistent API,
 themed with design tokens and documented in Storybook. The point of the project is component
